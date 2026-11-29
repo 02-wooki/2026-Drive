@@ -105,8 +105,11 @@
   z-index: var(--z-menu);
   display: grid;
   min-width: 200px;
-  padding: var(--space-1);
-  border-radius: var(--radius-lg);
+  /* 항목 강조의 모서리는 메뉴 모서리와 같은 중심을 갖게: 안쪽 반경 = 바깥 반경 - 여백 */
+  --menu-radius: var(--radius-lg);
+  --menu-pad: var(--space-1);
+  padding: var(--menu-pad);
+  border-radius: var(--menu-radius);
   animation: wd-pop var(--dur-fast) var(--ease-out);
   --glass-shadow: var(--shadow-3);
 }
@@ -117,7 +120,7 @@
   min-height: 30px;
   padding: 0 var(--space-2-5, 10px);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: max(calc(var(--menu-radius) - var(--menu-pad)), var(--radius-xs));
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -257,8 +260,8 @@
   box-sizing: border-box;
   flex: 0 1 auto;
   min-height: 0;
-  padding: var(--space-2);
-  border-radius: var(--radius-xl);
+  --menu-radius: var(--radius-xl);
+  --menu-pad: var(--space-2);
   overflow-y: auto;
 }
 /* 무엇에 대한 메뉴인지: 아이콘 + 이름 */
@@ -296,7 +299,6 @@
 .menu-sheet .menu-item {
   min-height: 52px;
   padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
   font-size: var(--text-lg);
 }
 .menu-sheet .menu-icon {

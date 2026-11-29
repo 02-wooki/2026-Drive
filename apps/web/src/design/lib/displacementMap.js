@@ -75,7 +75,8 @@ export function makePhysicalLensMap(w, h, radius, bezel, ior, thickness) {
   const hx = w / 2;
   const hy = h / 2;
   const bz = Math.max(1, Math.min(bezel, hx, hy));
-  const r = Math.min(Math.max(radius, bz), hx, hy);
+  // 윤곽 반지름은 요소의 실제 border-radius 그대로 (키우면 굴절 모서리가 테두리·바탕과 어긋난다)
+  const r = Math.min(Math.max(radius, 0.5), hx, hy);
   const shift = (x) => {
     if (x >= 1) return 0;
     const u = 1 - Math.max(x, 1e-4);
@@ -88,26 +89,31 @@ export function makePhysicalLensMap(w, h, radius, bezel, ior, thickness) {
   let peak = 0;
   for (let i = 1; i <= 400; i++) peak = Math.max(peak, shift(i / 400));
   const url = paintSmooth(w, h, (px, py) => {
-    // 둥근 사각형 SDF: 안쪽 거리 e 와 바깥 방향 법선 (nx, ny)
-    const qx = Math.abs(px) - (hx - r);
-    const qy = Math.abs(py) - (hy - r);
+    // 안쪽 깊이 e 와 바깥 방향 법선 (nx, ny).
+    // 깊이 e 의 등고선을 "e 만큼 들인, 반지름 r 그대로인 둥근 사각형"으로 잡는다.
+    // 바깥 윤곽(e=0)은 요소 모양과 정확히 같고, 안쪽 등고선도 모서리가 뾰족해지지 않아 대각선 주름이 없다.
+    const a = hx - Math.abs(px); // 가까운 세로 변까지 거리
+    const b = hy - Math.abs(py); // 가까운 가로 변까지 거리
+    const disc = 2 * r * r - (a - b) ** 2;
+    const t = disc >= 0 ? (a + b + Math.sqrt(disc)) / 2 : -Infinity; // 등고선 모서리 원 중심까지의 거리 (= e + r)
     let nx;
     let ny;
     let e;
-    if (qx > 0 && qy > 0) {
-      const l = Math.hypot(qx, qy);
-      e = r - l;
-      nx = (qx / l) * Math.sign(px);
-      ny = (qy / l) * Math.sign(py);
-    } else if (qx > qy) {
-      e = r - qx;
+    if (t > a && t > b) {
+      e = t - r;
+      nx = ((t - a) / r) * Math.sign(px);
+      ny = ((t - b) / r) * Math.sign(py);
+    } else if (a < b) {
+      e = a;
       nx = Math.sign(px);
       ny = 0;
     } else {
-      e = r - qy;
+      e = b;
       nx = 0;
       ny = Math.sign(py);
     }
+    // 모서리 바깥(둥근 모양 밖) 픽셀: 굴절 없음
+    if (Math.min(a, b) < r && Math.hypot(Math.max(r - a, 0), Math.max(r - b, 0)) > r) e = 0;
     const v = peak ? shift(Math.max(e, 0) / bz) / peak : 0;
     return [-nx * v, -ny * v, Math.min(1, v * 2) * 2 - 1];
   }, 6);
