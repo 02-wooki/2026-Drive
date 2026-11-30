@@ -1,11 +1,11 @@
 // 디자인 시스템 견본 — 개발 서버에서 /showcase.html 로 연다. Drive 화면과 무관.
 import { StrictMode, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import './design/index.css';
+import '@02-wooki/glassmorphism-ui/styles.css';
 import {
   Glass, Button, IconButton, GlassIconButton, SegmentedControl,
   Input, Checkbox, Switch, Badge, Divider, Spinner, Card, TextField, Section, Dialog, Menu, Toast,
-} from './design/index.js';
+} from '@02-wooki/glassmorphism-ui';
 import { EntryIcon, Glyph } from './browser/icons.jsx';
 
 const css = `

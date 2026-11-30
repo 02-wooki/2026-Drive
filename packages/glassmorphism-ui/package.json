@@ -1,0 +1,53 @@
+{
+  "name": "@02-wooki/glassmorphism-ui",
+  "version": "0.1.0",
+  "description": "Liquid-glass React design system from Wooki Drive: tokens, glass refraction and accessible components",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/02-wooki/2026-Drive.git",
+    "directory": "packages/glassmorphism-ui"
+  },
+  "keywords": [
+    "react",
+    "design-system",
+    "glassmorphism",
+    "liquid-glass",
+    "ui"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "wooki-source": "./src/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "wooki-source": "./src/index.css",
+      "default": "./dist/styles.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

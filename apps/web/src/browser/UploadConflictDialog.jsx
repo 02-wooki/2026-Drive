@@ -4,7 +4,7 @@
 //  대체된 기존 파일은 휴지통으로 간다(agent). 폴더와 이름이 같은 파일은 대체할 수 없어 늘 건너뛴다.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formatSize, formatDate } from './fileTypes.js';
-import { Button, Dialog } from '../design/index.js';
+import { Button, Dialog } from '@02-wooki/glassmorphism-ui';
 import './uploadConflict.css';
 
 const PAGE = 200;

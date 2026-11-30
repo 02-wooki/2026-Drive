@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { startAuthentication } from '@simplewebauthn/browser';
 import { api } from './api.js';
 import { messageFor } from './messages.js';
-import { useGlassRefraction } from './design/index.js';
+import { useGlassRefraction } from '@02-wooki/glassmorphism-ui';
 
 const REFRESH_OPTIONS_MS = 4 * 60_000;
 

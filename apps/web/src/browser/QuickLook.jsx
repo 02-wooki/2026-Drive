@@ -5,7 +5,7 @@ import { contentUrl, fetchTextPreview } from '../api.js';
 import { messageFor } from '../messages.js';
 import { kindOf, kindLabel, formatSize, formatDate } from './fileTypes.js';
 import { EntryIcon, Glyph } from './icons.jsx';
-import { GlassIconButton } from '../design/index.js';
+import { GlassIconButton } from '@02-wooki/glassmorphism-ui';
 
 export function QuickLook({ entry, source, onClose, onKeyDown }) {
   const ref = useRef(null);

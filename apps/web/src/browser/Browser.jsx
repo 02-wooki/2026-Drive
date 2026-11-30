@@ -27,7 +27,7 @@ import { UploadPanel } from './UploadPanel.jsx';
 import { UploadConflictDialog } from './UploadConflictDialog.jsx';
 import { ConfirmDialog, ContextMenu, Toast } from './Overlays.jsx';
 import { installLongPress } from './longPress.js';
-import { GlassIconButton, SegmentedControl } from '../design/index.js';
+import { GlassIconButton, SegmentedControl } from '@02-wooki/glassmorphism-ui';
 
 const ROOT_LABEL = { files: '데스크탑', demo: '데모 폴더', trash: '휴지통' };
 const DRAG_TYPE = 'application/x-wooki-paths';

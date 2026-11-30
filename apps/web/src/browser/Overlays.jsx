@@ -1,7 +1,7 @@
 // 확인 대화상자, 토스트, 우클릭 메뉴 — 디자인 시스템(Dialog·Toast·Menu)에 앱의 기존 props 를 맞춰 주는 얇은 층.
 // 떠 있는(Z축) 요소는 깊이감이 보이도록 맑은 유리(clear).
 import { useEffect, useMemo, useRef } from 'react';
-import { Button, Dialog, Menu, Toast as DsToast } from '../design/index.js';
+import { Button, Dialog, Menu, Toast as DsToast } from '@02-wooki/glassmorphism-ui';
 
 /**
  * @param {{ title: string, message?: string, confirmLabel: string, danger?: boolean, busy?: boolean,

@@ -1,6 +1,6 @@
 /*
  * Wooki Drive — Finder 에 가까운 밀도, 유리 재질.
- * 색·간격·글꼴·모서리·그림자는 design/ (foundations · atoms · molecules).
+ * 색·간격·글꼴·모서리·그림자는 @02-wooki/glassmorphism-ui (foundations · atoms · molecules).
  * 여기에는 Drive 전용 값(행 높이, 사이드바 폭)과 화면별 스타일만 둔다.
  */
 
