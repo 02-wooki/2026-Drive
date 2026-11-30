@@ -27,4 +27,4 @@ npm run build      # dist/index.js, dist/styles.css
 npm publish        # prepublishOnly 가 빌드를 먼저 돌린다
 ```
 
-모노레포 안의 앱은 `wooki-source` 조건으로 `src/` 를 바로 불러온다.
+apps/web 은 npm 에 배포된 버전을 설치해서 쓴다. 수정 사항은 버전을 올려 배포한 뒤 apps/web 의 의존성 버전을 갱신한다.

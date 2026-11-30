@@ -10,7 +10,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@02-wooki/glassmorphism-ui": "*",
+    "@02-wooki/glassmorphism-ui": "^0.1.0",
     "@simplewebauthn/browser": "^13.3.0",
     "@wooki-drive/shared": "*",
     "react": "^19.3.1",

@@ -19,14 +19,8 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "exports": {
-    ".": {
-      "wooki-source": "./src/index.js",
-      "default": "./dist/index.js"
-    },
-    "./styles.css": {
-      "wooki-source": "./src/index.css",
-      "default": "./dist/styles.css"
-    },
+    ".": "./dist/index.js",
+    "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
   "files": [
